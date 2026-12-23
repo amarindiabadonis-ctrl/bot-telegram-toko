@@ -1,0 +1,84 @@
+{
+  "barang": [
+    {
+      "id": 1,
+      "nama": "Baju Pramuka",
+      "ukuran": "Penggalang",
+      "harga_toko": 75000,
+      "harga_marketplace": 82000,
+      "stok": 20
+    },
+    {
+      "id": 2,
+      "nama": "Celana Pramuka",
+      "ukuran": "Penggalang",
+      "harga_toko": 70000,
+      "harga_marketplace": 77000,
+      "stok": 15
+    },
+    {
+      "id": 3,
+      "nama": "Rok Pramuka",
+      "ukuran": "Siaga",
+      "harga_toko": 60000,
+      "harga_marketplace": 66000,
+      "stok": 12
+    },
+    {
+      "id": 4,
+      "nama": "Hasduk",
+      "ukuran": "Semua tingkat",
+      "harga_toko": 10000,
+      "harga_marketplace": 12000,
+      "stok": 50
+    },
+    {
+      "id": 5,
+      "nama": "Ring Hasduk",
+      "ukuran": "Semua tingkat",
+      "harga_toko": 3000,
+      "harga_marketplace": 4000,
+      "stok": 60
+    },
+    {
+      "id": 6,
+      "nama": "Topi Pramuka",
+      "ukuran": "Penggalang",
+      "harga_toko": 20000,
+      "harga_marketplace": 23000,
+      "stok": 25
+    },
+    {
+      "id": 7,
+      "nama": "Baret",
+      "ukuran": "Penegak",
+      "harga_toko": 25000,
+      "harga_marketplace": 29000,
+      "stok": 10
+    },
+    {
+      "id": 8,
+      "nama": "Sabuk Pramuka",
+      "ukuran": "Semua tingkat",
+      "harga_toko": 15000,
+      "harga_marketplace": 18000,
+      "stok": 30
+    },
+    {
+      "id": 9,
+      "nama": "Kaos Kaki Hitam",
+      "ukuran": "Dewasa",
+      "harga_toko": 12000,
+      "harga_marketplace": 14000,
+      "stok": 40
+    },
+    {
+      "id": 10,
+      "nama": "Tali Pramuka",
+      "ukuran": "10 meter",
+      "harga_toko": 18000,
+      "harga_marketplace": 21000,
+      "stok": 0
+    }
+  ]
+}
