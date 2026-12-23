@@ -174,3 +174,90 @@ def parse_laporan_args(text: str | None) -> ParseResult:
         )
 
     return ParseResult(ok=True, data={"threshold": int(args[0])})
+
+
+def _format_nama_barang(item: dict[str, Any]) -> str:
+    nama = str(item.get("nama", "Barang")).strip()
+    ukuran = str(item.get("ukuran", "")).strip()
+    return f"{nama} ({ukuran})" if ukuran else nama
+
+
+def _stock_warning(stok: int) -> str:
+    if stok == 0:
+        return "\nCatatan: stok sudah habis (0), segera restok."
+    if stok <= LOW_STOCK_THRESHOLD:
+        return f"\nCatatan: stok menipis (batas <= {LOW_STOCK_THRESHOLD})."
+    return ""
+
+
+def apply_tambah_stok(user_id: int | None, text: str | None) -> str:
+    if not is_admin(user_id):
+        return "Maaf, perintah /tambah_stok hanya dapat digunakan oleh admin terdaftar."
+
+    parsed = parse_tambah_stok_args(text)
+    if not parsed.ok or not parsed.data:
+        return parsed.error or "Input tidak valid."
+
+    item_id = parsed.data["item_id"]
+    jumlah = parsed.data["jumlah"]
+
+    barang = load_barang()
+    item = find_barang_by_id(barang, item_id)
+    if item is None:
+        return f"Barang dengan ID {item_id} tidak ditemukan di data stok."
+
+    stok_lama = int(item.get("stok", 0))
+    stok_baru = stok_lama + jumlah
+    item["stok"] = stok_baru
+
+    if not save_barang(barang):
+        return "Gagal menyimpan perubahan stok. Silakan coba lagi."
+
+    label = _format_nama_barang(item)
+    return (
+        f"Stok berhasil ditambah.\n"
+        f"- Barang: {label} [ID {item_id}]\n"
+        f"- Perubahan: +{jumlah} ({stok_lama} -> {stok_baru})"
+    )
+
+
+def apply_update_stok(user_id: int | None, text: str | None) -> str:
+    if not is_admin(user_id):
+        return "Maaf, perintah /update_stok hanya dapat digunakan oleh admin terdaftar."
+
+    parsed = parse_update_stok_args(text)
+    if not parsed.ok or not parsed.data:
+        return parsed.error or "Input tidak valid."
+
+    item_id = parsed.data["item_id"]
+    laku = parsed.data["laku"]
+    channel = parsed.data["channel"]
+
+    barang = load_barang()
+    item = find_barang_by_id(barang, item_id)
+    if item is None:
+        return f"Barang dengan ID {item_id} tidak ditemukan di data stok."
+
+    stok_lama = int(item.get("stok", 0))
+    if laku > stok_lama:
+        label = _format_nama_barang(item)
+        return (
+            f"Stok tidak mencukupi untuk mencatat laku {laku} unit.\n"
+            f"- Barang: {label} [ID {item_id}]\n"
+            f"- Stok tersedia: {stok_lama}"
+        )
+
+    stok_baru = stok_lama - laku
+    item["stok"] = stok_baru
+
+    if not save_barang(barang):
+        return "Gagal menyimpan perubahan stok. Silakan coba lagi."
+
+    label = _format_nama_barang(item)
+    warning = _stock_warning(stok_baru)
+    return (
+        f"Catatan laku berhasil disimpan.\n"
+        f"- Barang: {label} [ID {item_id}]\n"
+        f"- Kanal: {channel}\n"
+        f"- Terjual: {laku} ({stok_lama} -> {stok_baru}){warning}"
+    )
