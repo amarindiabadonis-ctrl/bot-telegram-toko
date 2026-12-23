@@ -261,3 +261,78 @@ def apply_update_stok(user_id: int | None, text: str | None) -> str:
         f"- Kanal: {channel}\n"
         f"- Terjual: {laku} ({stok_lama} -> {stok_baru}){warning}"
     )
+
+def build_laporan(user_id: int | None, text: str | None = None) -> str:
+    if not is_admin(user_id):
+        return "Maaf, perintah /laporan hanya dapat digunakan oleh admin terdaftar."
+
+    parsed = parse_laporan_args(text)
+    if not parsed.ok or not parsed.data:
+        return parsed.error or "Format /laporan tidak valid."
+
+    threshold = int(parsed.data["threshold"])
+    barang = load_barang()
+    if not barang:
+        return "Belum ada data stok barang untuk direkap."
+
+    total_jenis = len(barang)
+    total_unit = 0
+    total_nilai_toko = 0
+    menipis: list[str] = []
+    habis: list[str] = []
+
+    for item in barang:
+        stok = int(item.get("stok", 0))
+        harga_toko = int(item.get("harga_toko", 0))
+        item_id = item.get("id", "?")
+        label = _format_nama_barang(item)
+
+        total_unit += stok
+        total_nilai_toko += stok * harga_toko
+
+        if stok == 0:
+            habis.append(f"- {label} [ID {item_id}] (stok: 0)")
+        elif stok <= threshold:
+            menipis.append(f"- {label} [ID {item_id}] (stok: {stok})")
+
+    lines = [
+        "Laporan Stok Toko Pramuka",
+        f"- Jumlah jenis barang: {total_jenis}",
+        f"- Total unit stok: {total_unit}",
+        f"- Estimasi nilai (harga toko): Rp {total_nilai_toko:,}".replace(",", "."),
+    ]
+
+    if habis:
+        lines.append("\nStok Habis (0):")
+        lines.extend(habis)
+
+    if menipis:
+        lines.append(f"\nStok Menipis (<= {threshold}):")
+        lines.extend(menipis)
+
+    if not habis and not menipis:
+        lines.append(f"\nStatus: semua barang aman (di atas {threshold} unit).")
+
+    return "\n".join(lines)
+
+def register_admin_handlers(bot: Any) -> None:
+    @bot.message_handler(commands=["tambah_stok"])
+    def handle_tambah_stok(message: Any) -> None:
+        user_id = getattr(getattr(message, "from_user", None), "id", None)
+        text = getattr(message, "text", "")
+        reply = apply_tambah_stok(user_id, text)
+        bot.reply_to(message, reply)
+
+    @bot.message_handler(commands=["update_stok"])
+    def handle_update_stok(message: Any) -> None:
+        user_id = getattr(getattr(message, "from_user", None), "id", None)
+        text = getattr(message, "text", "")
+        reply = apply_update_stok(user_id, text)
+        bot.reply_to(message, reply)
+
+    @bot.message_handler(commands=["laporan"])
+    def handle_laporan(message: Any) -> None:
+        user_id = getattr(getattr(message, "from_user", None), "id", None)
+        text = getattr(message, "text", "")
+        reply = build_laporan(user_id, text)
+        bot.reply_to(message, reply)
