@@ -42,5 +42,26 @@ def send_menu(message):
     )
     bot.reply_to(message, teks, parse_mode="Markdown")
 
+@bot.message_handler(commands=['info'])
+def send_info(message):
+    teks = (
+        "?? **INFORMASI TOKO PRAMUKA**\n\n"
+        "?? **Alamat:** [Isi Alamat Lengkap Toko]\n"
+        "? **Jam Buka:** Senin – Sabtu, 08.00 – 17.00 WIB\n"
+        "?? **WA Pemesanan / Borongan:** 0812-XXXX-XXXX\n\n"
+        "Melayani pembelian eceran maupun partai besar."
+    )
+    bot.reply_to(message, teks, parse_mode="Markdown")
+
+@bot.message_handler(commands=['marketplace'])
+def send_marketplace(message):
+    teks = (
+        "?? **TOKO ONLINE / MARKETPLACE**\n\n"
+        "?? **Shopee:** [Isi Link Shopee Toko]\n"
+        "?? **Tokopedia:** [Isi Link Tokopedia Toko]\n\n"
+        "Cek ketersediaan barang lewat /stok sebelum memesan."
+    )
+    bot.reply_to(message, teks, parse_mode="Markdown")
+
 print("Bot sedang berjalan...")
 bot.infinity_polling()
