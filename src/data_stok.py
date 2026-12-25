@@ -55,9 +55,17 @@ def teks_harga(kata_kunci=""):
     )
 
 
-async def stok(update, context):
-    await update.message.reply_text(teks_stok(" ".join(context.args)))
+def register_stok_handlers(bot):
+    """Daftarkan /stok dan /harga ke bot pyTelegramBotAPI."""
 
+    def kata_kunci(message):
+        bagian = message.text.split(maxsplit=1)
+        return bagian[1] if len(bagian) > 1 else ""
 
-async def harga(update, context):
-    await update.message.reply_text(teks_harga(" ".join(context.args)))
+    @bot.message_handler(commands=["stok"])
+    def stok(message):
+        bot.reply_to(message, teks_stok(kata_kunci(message)))
+
+    @bot.message_handler(commands=["harga"])
+    def harga(message):
+        bot.reply_to(message, teks_harga(kata_kunci(message)))
