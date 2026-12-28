@@ -1,6 +1,7 @@
 ﻿import os
 import telebot
 from dotenv import load_dotenv
+from data_stok import teks_stok, teks_harga
 
 load_dotenv()
 TOKEN = os.getenv("BOT_TOKEN")
@@ -66,6 +67,18 @@ def send_marketplace(message):
         "💡 *Ketik /stok untuk mengecek ketersediaan barang sebelum memesan.*"
     )
     bot.reply_to(message, teks, parse_mode="Markdown")
+
+@bot.message_handler(commands=['stok'])
+def send_stok(message):
+    kata_kunci = message.text.replace('/stok', '').strip()
+    hasil = teks_stok(kata_kunci)
+    bot.reply_to(message, f"📦 **DAFTAR STOK BARANG**\n\n{hasil}", parse_mode="Markdown")
+
+@bot.message_handler(commands=['harga'])
+def send_harga(message):
+    kata_kunci = message.text.replace('/harga', '').strip()
+    hasil = teks_harga(kata_kunci)
+    bot.reply_to(message, f"💰 **DAFTAR HARGA BARANG**\n\n{hasil}", parse_mode="Markdown")
 
 print("Bot sedang berjalan...")
 bot.infinity_polling()
