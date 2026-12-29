@@ -27,9 +27,24 @@ def rupiah(angka):
     return "Rp" + f"{angka:,}".replace(",", ".")
 
 
+def barang_valid(b):
+    """Cek kelengkapan dan tipe kolom satu barang."""
+    if not isinstance(b, dict):
+        return False
+    teks_ok = all(isinstance(b.get(k), str) for k in ("nama", "ukuran"))
+    angka_ok = all(
+        type(b.get(k)) is int and b[k] >= 0
+        for k in ("id", "harga_toko", "harga_marketplace", "stok")
+    )
+    return teks_ok and angka_ok
+
+
 def cari_barang(kata_kunci=""):
     kata = kata_kunci.lower()
-    return [b for b in baca_data() if kata in b["nama"].lower()]
+    data = baca_data()
+    if not isinstance(data, list):
+        return []
+    return [b for b in data if barang_valid(b) and kata in b["nama"].lower()]
 
 
 def teks_stok(kata_kunci=""):
