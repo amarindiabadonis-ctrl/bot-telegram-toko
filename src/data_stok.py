@@ -1,6 +1,7 @@
 """Baca/simpan data stok, serta perintah /stok dan /harga."""
 import json
 import os
+from html import escape
 from pathlib import Path
 
 FILE_STOK = Path(__file__).resolve().parent.parent / "data" / "stok.json"
@@ -79,8 +80,10 @@ def register_stok_handlers(bot):
 
     @bot.message_handler(commands=["stok"])
     def stok(message):
-        bot.reply_to(message, teks_stok(kata_kunci(message)))
+        teks = escape(teks_stok(kata_kunci(message)))
+        bot.reply_to(message, teks, parse_mode="HTML")
 
     @bot.message_handler(commands=["harga"])
     def harga(message):
-        bot.reply_to(message, teks_harga(kata_kunci(message)))
+        teks = escape(teks_harga(kata_kunci(message)))
+        bot.reply_to(message, teks, parse_mode="HTML")
