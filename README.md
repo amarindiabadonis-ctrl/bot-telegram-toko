@@ -2,9 +2,9 @@
 Proyek PKL Gamelab Indonesia.
 
 ## Tim Pengembang
-- **Orang 1 (Repo & Info Toko):** Amar (eature/info-toko)
-- **Orang 2 (Data JSON & Cek Stok):** Jaisullah (eature/cek-stok)
-- **Orang 3 (Fitur Admin & Wawancara):** Muhammad Rahil Syuhada (eature/admin-stok)
+- **Orang 1 (Repo & Info Toko):** Amar (feature/info-toko)
+- **Orang 2 (Data JSON & Cek Stok):** Jaisullah (feature/cek-stok)
+- **Orang 3 (Fitur Admin & Wawancara):** Muhammad Rahil Syuhada (feature/admin-stok)
 
 ## Cara Instalasi & Menjalankan Bot
 1. Clone repository ini:
